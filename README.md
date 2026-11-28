@@ -1,14 +1,15 @@
-# SDR# Clock — preview build
+# Clock for SDR# — preview 1.0.1.0
 
-Compact, customizable local and UTC clock for SDR# 1922 Beta. Display live time while receiving, or the recording's date and time when reviewing IQ files with the built-in Baseband File Player.
+Compact, customizable local and UTC clock for SDR# 1922 Beta on Windows x64. Display live time while receiving, or the recording's date and time when reviewing IQ files with the built-in Baseband File Player. Version 1.0.1.0 adds capture-time display for the Live Rewind companion.
 
 ## Install
 
 1. Close SDR#.
-2. Download and extract the **preview package**. Copy its `Plugins/SDRSharp.Clock` folder into your SDR# installation's `Plugins` folder. The resulting layout should be:
+2. Extract the **preview ZIP** into the SDR# installation folder containing `SDRSharp.exe`, preserving the ZIP's `Plugins` folder. The resulting layout should be:
 
    ```text
    <SDR# installation folder>/
+     SDRSharp.exe
      Plugins/
        SDRSharp.Clock/
          SDRSharp.Clock.dll
@@ -17,9 +18,9 @@ Compact, customizable local and UTC clock for SDR# 1922 Beta. Display live time 
 3. Start SDR#. Open the main menu, Plugins, `Utilities : Clock`.
 4. Drag the Clock window into your preferred SDR# dock. Use Automatic layout to stack the clocks in a narrow dock and put them side by side in a wide dock. Options can be collapsed for a compact display.
 
-When updating, replace the existing `SDRSharp.Clock.dll` while SDR# is closed. Keep only one copy of the plugin DLL under `Plugins`, including its subfolders.
+When updating, replace the existing `SDRSharp.Clock.dll` while SDR# is closed. Keep only one copy of the plugin DLL under `Plugins`, including its subfolders. Move older copies to a backup folder outside Plugins. Extracting the ZIP into Plugins itself creates an unintended `Plugins/Plugins` directory; use the installation root instead. Settings are retained in SDR#'s configuration.
 
-The preview package contains the compiled plugin and instructions. The source package is for developers who want to inspect, modify, or build the plugin. SDR# must be installed separately.
+The preview ZIP is the package to share with users and testers. It contains the compiled plugin, these instructions, and the license. The source ZIP is for developers who want to inspect, modify, or build the plugin. Neither package includes SDR#, reference libraries, personal settings, receiver connections, or recordings. SDR# must be installed separately.
 
 ## Display choices
 
@@ -77,3 +78,7 @@ Playback support is isolated behind `IClockTimeSource`. The adapter reads the bu
 ## License
 
 Built from the Airspy VDK template. See `LICENSE.txt` for the applicable license and Airspy ecosystem usage terms.
+
+## Live Rewind companion (1.0.1)
+
+When Live Rewind is reviewing a live receiver's captured IQ, the clock follows that capture timestamp and holds it while listening is paused. Returning to live returns the clock to current time. Native Baseband File Player timestamps continue to take precedence and are handled as before. Install the preview DLL with SDR# closed and keep only one Clock DLL in the Plugins tree.
